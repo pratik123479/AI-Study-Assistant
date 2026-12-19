@@ -1,4 +1,5 @@
 import pymupdf
+import sys
 from pathlib import Path
 from clean_text import clean_text
 
@@ -47,7 +48,7 @@ def process_pdf(pdf_path):
         return extract_ocr_text(pdf_path)
 
 # PDF location
-pdf_path = "data/raw/question-paper.pdf"
+pdf_path = Path(sys.argv[1])
 
 # Extract text
 extracted_text = process_pdf(pdf_path)
@@ -63,7 +64,7 @@ else:
 output_folder = Path("data/text")
 output_folder.mkdir(parents=True, exist_ok=True)
 
-output_file = output_folder / "question-paper-pymupdf.txt"
+output_file = output_folder / f"{pdf_path.stem}.txt"
 output_file.write_text(cleaned_text, encoding="utf-8")
 
 print("Text saved at:", output_file)
